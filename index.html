@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mfonts — Malayalam Font Studio</title>
+<meta name="description" content="Free Malayalam font preview and text design studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@100;400;700&family=Manjari:wght@100;400;700&family=Chilanka&family=Baloo+Chettan+2:wght@400;700;800&family=Anek+Malayalam:wght@100..800&family=Noto+Sans+Malayalam:wght@100..900&family=Noto+Serif+Malayalam:wght@100..900&family=Nupuram+Color&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b30;--panel2:#19233c;--ink:#f3f5ff;--muted:#aab4d1;--accent:#a78bfa;--line:#2b3858}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2550 0,#0b1020 58%);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+header{padding:24px 16px 14px;max-width:1000px;margin:auto}h1{margin:0;font-size:clamp(30px,7vw,48px);letter-spacing:-1px}h1 span{color:var(--accent)}header p{margin:8px 0;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:12px 16px 40px;display:grid;gap:16px}.panel{background:#131b30ee;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #0002}label,.label{display:block;font-size:14px;color:var(--muted);margin:0 0 7px}textarea,input,select,button{font:inherit}textarea,input[type="text"],select{width:100%;border:1px solid #3a486b;background:#0c1326;color:var(--ink);border-radius:11px;padding:12px}textarea{min-height:100px;resize:vertical;line-height:1.6}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.control{min-width:0}.full{grid-column:1/-1}.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}input[type=color]{width:50px;height:42px;border:0;background:none;padding:0}input[type=range]{width:100%}.preview{min-height:200px;border:1px dashed #536181;border-radius:14px;display:grid;place-items:center;padding:24px;overflow-wrap:anywhere;text-align:center;background-color:transparent;background-image:linear-gradient(45deg,#ffffff09 25%,transparent 25%),linear-gradient(-45deg,#ffffff09 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff09 75%),linear-gradient(-45deg,transparent 75%,#ffffff09 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}.previewText{white-space:pre-wrap;max-width:100%;line-height:1.5;word-break:break-word}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{border:1px solid #4a5880;background:var(--panel2);color:var(--ink);padding:11px 14px;border-radius:11px;cursor:pointer;font-weight:650}button.primary{background:var(--accent);color:#17112b;border-color:var(--accent)}button:active{transform:scale(.98)}.hint{font-size:13px;color:var(--muted);line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.fontcard{border:1px solid var(--line);background:#0d1427;border-radius:12px;padding:12px;cursor:pointer;min-width:0}.fontcard strong{font-size:13px;color:var(--muted)}.fontsample{font-size:23px;overflow-wrap:anywhere;margin-top:8px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:12px}footer{max-width:1000px;margin:auto;padding:0 16px 28px;color:var(--muted);font-size:13px}
+@media(max-width:480px){.controls{grid-template-columns:1fr}.panel{padding:13px}header{padding-top:18px}.preview{min-height:170px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>M</span>fonts</h1>
+  <p>മലയാളം ഫോണ്ട് സ്റ്റുഡിയോ · Type • Style • Save</p>
+  <span class="pill">Free starter version</span>
+</header>
+<main>
+<section class="panel">
+  <label for="textInput">നിന്റെ മലയാളം ടെക്സ്റ്റ്</label>
+  <textarea id="textInput" placeholder="ഇവിടെ മലയാളം ടൈപ്പ് ചെയ്യൂ...">മലയാളം മനോഹരമാണ്</textarea>
+  <div class="controls">
+    <div class="control full">
+      <label for="fontSelect">Font തിരഞ്ഞെടുക്കുക</label>
+      <select id="fontSelect">
+        <option value="Noto Sans Malayalam">Noto Sans Malayalam</option>
+        <option value="Noto Serif Malayalam">Noto Serif Malayalam</option>
+        <option value="Gayathri">Gayathri</option>
+        <option value="Manjari">Manjari</option>
+        <option value="Chilanka">Chilanka</option>
+        <option value="Baloo Chettan 2">Baloo Chettan 2</option>
+        <option value="Anek Malayalam">Anek Malayalam</option>
+        <option value="Nupuram Color">Nupuram Color</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="textColor">Text colour</label>
+      <div class="inline"><input id="textColor" type="color" value="#ffffff"><span id="textHex">#ffffff</span></div>
+    </div>
+    <div class="control">
+      <label for="bgColor">Background colour</label>
+      <div class="inline"><input id="bgColor" type="color" value="#241b43"><span id="bgHex">#241b43</span></div>
+    </div>
+    <div class="control">
+      <label for="fontSize">Font size: <span id="sizeValue">42</span>px</label>
+      <input id="fontSize" type="range" min="16" max="120" value="42">
+    </div>
+    <div class="control">
+      <label for="fontWeight">Font weight</label>
+      <select id="fontWeight"><option value="400">Regular</option><option value="700">Bold</option><option value="800">Extra bold (if available)</option><option value="300">Light (if available)</option></select>
+    </div>
+    <div class="control full">
+      <label><input id="transparent" type="checkbox" checked> Transparent background for PNG export</label>
+      <p class="hint">Preview uses a checkerboard when transparent mode is selected. Uncheck this option to export with the chosen background colour.</p>
+    </div>
+  </div>
+  <div class="preview" id="preview"><div id="previewText" class="previewText">മലയാളം മനോഹരമാണ്</div></div>
+  <div class="buttons">
+    <button class="primary" id="savePng">Download PNG</button>
+    <button id="copyUnicode">Copy Unicode text</button>
+    <button id="copyCss">Copy font CSS</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p class="hint" id="status" role="status">Tip: choose a font and change the colours to preview your design.</p>
+</section>
+<section class="panel">
+  <strong>Font gallery</strong>
+  <p class="hint">Tap any card to apply that font to your text. This starter includes 8 named font families; it does not yet contain 100 fonts.</p>
+  <div class="cards" id="cards"></div>
+</section>
+<section class="panel">
+  <strong>FML support — important</strong>
+  <p class="hint">This starter copies Unicode Malayalam text. It does not claim to convert Unicode to legacy FML typing codes. FML conversion depends on the exact legacy font/encoding and a verified mapping table. Add a tested converter and clearly label supported FML font versions before advertising that feature.</p>
+</section>
+</main>
+<footer>Fonts are loaded from Google Fonts. Check each font's licence and source terms before redistributing font files. Internet access is required for remote fonts.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const textInput=$('textInput'),fontSelect=$('fontSelect'),textColor=$('textColor'),bgColor=$('bgColor'),fontSize=$('fontSize'),fontWeight=$('fontWeight'),transparent=$('transparent'),preview=$('preview'),previewText=$('previewText'),status=$('status');
+const names=[...fontSelect.options].map(o=>o.value);
+function update(){
+ previewText.textContent=textInput.value||' ';
+ previewText.style.fontFamily='"'+fontSelect.value+'", sans-serif';
+ previewText.style.color=textColor.value;
+ previewText.style.fontSize=fontSize.value+'px';
+ previewText.style.fontWeight=fontWeight.value;
+ preview.style.backgroundColor=transparent.checked?'transparent':bgColor.value;
+ $('textHex').textContent=textColor.value;$('bgHex').textContent=bgColor.value;$('sizeValue').textContent=fontSize.value;
+}
+[textInput,fontSelect,textColor,bgColor,fontSize,fontWeight,transparent].forEach(el=>el.addEventListener('input',update));
+function setStatus(s){status.textContent=s}
+$('copyUnicode').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(textInput.value);setStatus('Unicode text copied.')}
+ catch(e){textInput.select();setStatus('Automatic copy unavailable; select and copy the text above.')}
+});
+$('copyCss').addEventListener('click',async()=>{
+ const css='font-family: "'+fontSelect.value+'", sans-serif;';
+ try{await navigator.clipboard.writeText(css);setStatus('CSS copied: '+css)}
+ catch(e){setStatus(css)}
+});
+$('reset').addEventListener('click',()=>{textInput.value='മലയാളം മനോഹരമാണ്';fontSelect.value='Noto Sans Malayalam';textColor.value='#ffffff';bgColor.value='#241b43';fontSize.value=42;fontWeight.value='400';transparent.checked=true;update();setStatus('Reset complete.')});
+$('savePng').addEventListener('click',async()=>{
+ const value=textInput.value||' ';
+ const size=Number(fontSize.value),weight=fontWeight.value,family=fontSelect.value;
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const pad=size*0.7, maxWidth=1800, lineHeight=size*1.45;
+ const font=weight+' '+size+'px "'+family+'"';
+ try { await document.fonts.load(font, value); await document.fonts.ready; } catch(e) {}
+ ctx.font=font;
+ const words=value.split('\n'),lines=[];
+ for(const paragraph of words){
+   if(paragraph===''){lines.push('');continue}
+   let line='';
+   for(const word of paragraph.split(' ')){
+     const test=line?line+' '+word:word;
+     if(ctx.measureText(test).width>maxWidth-pad*2 && line){lines.push(line);line=word}else line=test;
+   }
+   lines.push(line);
+ }
+ const width=Math.min(maxWidth,Math.max(320,...lines.map(l=>ctx.measureText(l).width+pad*2)));
+ const height=Math.max(size+pad*2,lines.length*lineHeight+pad*2);
+ canvas.width=Math.ceil(width*2);canvas.height=Math.ceil(height*2);ctx.scale(2,2);
+ if(!transparent.checked){ctx.fillStyle=bgColor.value;ctx.fillRect(0,0,width,height)}
+ ctx.fillStyle=textColor.value;ctx.font=font;ctx.textBaseline='top';ctx.direction='ltr';
+ lines.forEach((line,i)=>ctx.fillText(line,pad,pad+i*lineHeight));
+ canvas.toBlob(blob=>{
+   if(!blob){setStatus('PNG export failed. Try another browser.');return}
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='mfonts-design.png';a.click();URL.revokeObjectURL(url);
+   setStatus('PNG export started. Check your Downloads folder.');
+ },'image/png');
+});
+const cards=$('cards');
+names.forEach(name=>{
+ const card=document.createElement('button');card.type='button';card.className='fontcard';
+ const title=document.createElement('strong');title.textContent=name;
+ const sample=document.createElement('div');sample.className='fontsample';sample.style.fontFamily='"'+name+'", sans-serif';sample.textContent='മലയാളം മനോഹരം';
+ card.append(title,sample);card.addEventListener('click',()=>{fontSelect.value=name;update();window.scrollTo({top:0,behavior:'smooth'})});cards.appendChild(card);
+});
+update();
+</script>
+</body>
+</html>
